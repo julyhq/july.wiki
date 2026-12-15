@@ -1,0 +1,51 @@
+# Install on macOS
+
+July has no releases yet, so there is no installer to download. Until the first release you can build it from source, or use an unsigned test build.
+
+## Requirements
+
+- macOS 13.6 or later.
+- Apple Silicon (M1 or later) is the supported setup: models run with Metal acceleration.
+- Memory limits what you can run, and depends on quantization and context length. As a rough guide, 8 GB of RAM for 3B models, 16 GB for 7B models and 32 GB for 13B models.
+
+## Build from source
+
+Prerequisites:
+
+- Node.js 20 or later
+- Yarn 4.5.3 through Corepack: `corepack enable`
+- Rust through [rustup](https://rustup.rs/). The version is pinned in `rust-toolchain.toml` and installed automatically.
+- Make, CMake and Ninja
+- Xcode command-line tools and the Metal toolchain: `xcodebuild -downloadComponent MetalToolchain`
+
+Then:
+
+```bash
+git clone https://github.com/julyhq/july
+cd july
+make dev
+```
+
+`make dev` installs dependencies, builds the core packages and the llama.cpp engine, and launches the app. The first engine build takes a while; later builds reuse its cache. `make build` makes a production build.
+
+## Unsigned test builds
+
+Pull requests that carry the `ci:build` label build unsigned apps for macOS, Windows and Linux in GitHub Actions and upload them as workflow artifacts. They are for testing only: they aren't signed or notarized, and the in-app updater is off. macOS may refuse to open an unsigned app until you allow it in **System Settings > Privacy & Security**.
+
+## Where July keeps your data
+
+```sh
+~/Library/Application\ Support/July/data
+```
+
+See [Data folder](Desktop-Data-Folder). July uses its own folder and never reads or changes Jan's, so it can be installed next to Jan.
+
+## Uninstall
+
+1. Quit July.
+2. Delete the app you built or copied to **Applications**.
+3. Optional: delete your data. This is permanent, so back up anything you need first:
+
+```bash
+rm -rf ~/Library/Application\ Support/July
+```

@@ -1,0 +1,40 @@
+# Command line
+
+July includes a command-line program, `jan`. It is the same code as the app, built without the desktop window. It is also the [July agent](Agent): bare `jan` opens the agent's terminal interface.
+
+July has no downloadable CLI yet. Build it from a checkout of the repository:
+
+```bash
+git clone https://github.com/julyhq/july
+cd july/src-tauri/jan-cli
+cargo build --release --no-default-features --features cli
+```
+
+The program is `src-tauri/target/release/jan`. Rust is pinned in `rust-toolchain.toml`; see [Install on macOS](Desktop-Install-Mac#build-from-source) for the prerequisites.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `jan` | Opens the interactive agent interface. See [Agent quickstart](Agent-Quickstart). |
+| `jan cli threads` | Lists and inspects the conversation threads saved by the app. |
+| `jan cli models` | Lists the models exposed by the configured providers. |
+| `jan cli agent run` | Runs the agent on a task without the interface. See [Agent CLI](Agent-Cli). |
+| `jan cli mcp` | Lists and manages the MCP servers in `mcp_config.json`. |
+| `jan cli worktrees` | Lists (`list`) and prunes (`prune`) the checkouts that subagents left behind. |
+| `jan config` | Manages provider credentials in `~/.jan/config.toml`. |
+| `jan plugin` | Lists, installs, removes and searches project-local plugins. |
+| `jan mcp serve` | Serves the agent's built-in tools to another agent over MCP. |
+| `jan update` | Updates a downloaded build of the program. A build you compiled yourself is updated by building it again. |
+
+Run `jan --help`, or `jan <command> --help`, for the options of each command. They come from the same source as the program, so they always match the version you built.
+
+> **Note**
+>
+> Jan's documentation describes `jan serve` and `jan launch`. July's program does not have them.
+
+## More
+
+- [Agent](Agent): what the agent is and how it works
+- [Agent CLI](Agent-Cli): running the agent from scripts
+- [MCP servers](Desktop-Mcp): the servers the app and the CLI share

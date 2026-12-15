@@ -1,0 +1,84 @@
+# Local API Server
+
+July provides a built-in, OpenAI-compatible API server that runs entirely on your computer, serving the models you have set up in July. Use it as a drop-in replacement for cloud APIs to build private, offline-capable AI applications.
+
+## Quick Start
+
+### Start the Server
+1.  Navigate to **Settings** > **Local API Server**.
+2.  Click **Start Server**.
+
+The server is ready when **Start Server** changes to **Stop Server**. **Server Logs** shows what it is doing.
+
+### Test with cURL
+Open a terminal and make a request. Replace `YOUR_MODEL_ID` with the ID of an available model in July.
+
+```bash
+curl http://127.0.0.1:1337/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -d '{
+    "model": "YOUR_MODEL_ID",
+    "messages": [{"role": "user", "content": "Tell me a joke."}]
+  }'
+```
+
+## Server Configuration
+
+These settings control the network accessibility and basic behavior of your local server. They are under **Server Configuration** on the same page.
+
+### Server Host
+The network address the server listens on.
+- **`127.0.0.1`** (Default): The server is only accessible from your own computer. This is the most secure option for personal use.
+- **`0.0.0.0`**: The server is accessible from other devices on your local network (e.g., your phone or another computer). July will not start it on this address unless an [API key](#api-key) is set.
+
+### Server Port
+The port number for the API server.
+- **`1337`** (Default).
+- You can change this to any available port number (e.g., `8000`).
+
+### API Prefix
+The base path for all API endpoints.
+- **`/v1`** (Default): Follows OpenAI's convention. The chat completions endpoint would be `http://127.0.0.1:1337/v1/chat/completions`.
+- You can change this or leave it empty if desired.
+
+### API Key
+A secret key used to authenticate requests.
+- Set any string (e.g., `a-secure-password`). If a key is configured, requests must include it in the `Authorization: Bearer YOUR_API_KEY` header.
+- Leave the field empty to disable authentication. This only works with the default `127.0.0.1` host: July refuses to start the server on `0.0.0.0` (or any address other than your own computer) without a key.
+
+### Trusted Hosts
+A comma-separated list of hostnames allowed to access the server. This provides an additional layer of security when the server is exposed on your network.
+- Entries are matched against the `Host` header and against the web page that sends a request. These are always accepted as the `Host`: your own computer (`127.0.0.1`, `localhost`, `::1`, `0.0.0.0`), `host.docker.internal`, IPv4 private addresses (`10.x.x.x`, `172.16.x.x` to `172.31.x.x`, `192.168.x.x`) and IPv4 link-local addresses (`169.254.x.x`).
+- Other addresses are not accepted unless you list them, `*` or not. That includes IPv6 private and link-local addresses (list one in brackets, such as `[fd00::5]`) and the `100.64.0.0/10` range that Tailscale uses (for example `100.64.1.2`).
+- `*` lets a web page from any origin call the API. It does not accept any other `Host`: to reach July by a hostname such as `my-mac.local`, list that hostname too.
+
+### Request Timeout
+How long (in seconds) the server waits for a response from the local model before giving up. Increase this if you are running large models on slow hardware and see request timeouts.
+
+## Advanced Settings
+
+### Execute tools on server
+- **(Disabled by default)** When enabled, MCP tool calls triggered through the `/v1/chat/completions` endpoint are executed server-side rather than being returned to the client to dispatch. Leave this off if your client app handles tool execution itself.
+
+### Cross-Origin Resource Sharing (CORS)
+- **(Enabled by default)** Allows web applications (like a custom web UI you are building) running on different domains to make requests to the API server.
+- **Disable this** if your API will only be accessed by non-browser-based applications (e.g., scripts, command-line tools) for slightly improved security.
+
+### Verbose Server Logs
+- **(Enabled by default)** Provides detailed, real-time logs of all incoming requests, responses, and server activity.
+- This is extremely useful for debugging application behavior and understanding exactly what is being sent to the models.
+
+## Troubleshooting
+
+> **Note**
+>
+> Ensure **Verbose Server Logs** are enabled to get detailed error messages in the "Server Logs" view.
+
+
+- **Connection Refused:** The server is not running, or your application is pointing to the wrong host or port.
+- **401 Unauthorized:** Your API Key is missing from the `Authorization` header or is incorrect.
+- **404 Not Found:**
+    - The `model` ID in your request body does not match an available model in July.
+    - Your request URL is incorrect (check the API Prefix).
+- **CORS Error (in a web browser):** Ensure the CORS toggle is enabled in July's settings.
