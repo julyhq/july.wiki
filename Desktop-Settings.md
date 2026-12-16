@@ -23,6 +23,7 @@ Some Hugging Face models need a token, for example Meta's Llama models. Create o
 - **Check for Updates** and **Automatic Update Check:** July checks this repository's GitHub releases only when you click the button, or if you turn the automatic check on (off by default). See [Privacy](Desktop-Privacy).
 - **HuggingFace Token:** see above.
 - **Close button minimizes to the system tray:** keeps July running in the system tray when you close the window, instead of quitting. Click the tray icon to open it again or to quit. Some Linux desktops, including stock GNOME, don't show tray icons unless an AppIndicator extension is installed.
+- **Import from Jan:** brings your data over from Jan. See [Import from Jan](Desktop-Import-From-Jan).
 - **Reset to Factory Settings:** see below.
 
 Closing the window also keeps July in the tray while the Local API Server is running and **Settings** > **Local API Server** > **Run in background** is on.

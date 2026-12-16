@@ -7,6 +7,7 @@
 
 - [Overview](Desktop)
 - [Quickstart](Desktop-Quickstart)
+- [Import from Jan](Desktop-Import-From-Jan)
 - [Install on macOS](Desktop-Install-Mac)
 - [Install on Windows](Desktop-Install-Windows)
 - [Install on Linux](Desktop-Install-Linux)

@@ -22,7 +22,7 @@ cd ~/.local/share/July/data
 
 > **Note**
 >
-> The data folder location can be changed under **Settings > General > App Data**. Once changed, the path above no longer applies; check the Settings page for the active location. July uses its own folders and never reads or changes Jan's.
+> The data folder location can be changed under **Settings > General > App Data**. Once changed, the path above no longer applies; check the Settings page for the active location. July uses its own folders. It reads Jan's only to detect Jan and to run an [import from Jan](Desktop-Import-From-Jan) that you start.
 
 
 ## Directory Structure

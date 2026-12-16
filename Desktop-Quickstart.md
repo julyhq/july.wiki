@@ -18,6 +18,10 @@ This guide takes you from a fresh install to your first chat.
 
 Setup connects to the internet to fetch the model list and the models. The full list of connections is in [Privacy](Desktop-Privacy).
 
+> **Tip**
+>
+> Coming from Jan? The setup screen offers to [import your conversations, settings, keys and models](Desktop-Import-From-Jan).
+
 ## Start chatting
 
 Type a message and press Enter. Try asking:

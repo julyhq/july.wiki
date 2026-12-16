@@ -62,7 +62,7 @@ Pull requests that carry the `ci:build` label build unsigned apps for macOS, Win
 %APPDATA%\July\data
 ```
 
-See [Data folder](Desktop-Data-Folder). July uses its own folder and never reads or changes Jan's, so it can be installed next to Jan.
+See [Data folder](Desktop-Data-Folder). July uses its own folder, so it can be installed next to Jan. It reads Jan's only to detect Jan and to run an [import from Jan](Desktop-Import-From-Jan) that you start.
 
 ## Uninstall
 

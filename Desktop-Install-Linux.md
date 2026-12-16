@@ -78,7 +78,7 @@ The repository has a Flatpak manifest (`flatpak/io.github.julyhq.July.yml`, app 
 ~/.local/share/July/data
 ```
 
-This follows `XDG_DATA_HOME` when you set it. July's settings file, which records the data folder's location, is next to it in `~/.local/share/July`. See [Data folder](Desktop-Data-Folder). July uses its own folders and never reads or changes Jan's.
+This follows `XDG_DATA_HOME` when you set it. July's settings file, which records the data folder's location, is next to it in `~/.local/share/July`. See [Data folder](Desktop-Data-Folder). July uses its own folders. It reads Jan's only to detect Jan and to run an [import from Jan](Desktop-Import-From-Jan) that you start.
 
 ## Uninstall
 
