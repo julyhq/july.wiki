@@ -22,14 +22,14 @@ npm install /path/to/july/packages/adk
 
 On Windows, give the path to `packages\adk` in the same way, for example `npm install C:\path\to\july\packages\adk`.
 
-Build and install the `jan` runtime from a checkout of the repository. This needs Rust (see `rust-toolchain.toml`); the [build prerequisites](Desktop-Install-Mac#build-from-source) are the same as for the app.
+Build and install the `july` runtime from a checkout of the repository. This needs Rust (see `rust-toolchain.toml`); the [build prerequisites](Desktop-Install-Mac#build-from-source) are the same as for the app.
 
 **macOS / Linux**
 
 ```bash
 git clone https://github.com/julyhq/july
 cd july
-scripts/install-jan-agent.sh --source
+scripts/install-july-agent.sh
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
@@ -38,23 +38,23 @@ export PATH="$HOME/.local/bin:$PATH"
 ```powershell
 git clone https://github.com/julyhq/july
 cd july
-.\scripts\install-jan-agent.ps1 -Source -AddToPath
+.\scripts\install-july-agent.ps1 -AddToPath
 ```
 
-Open a new terminal afterwards so the new `PATH` applies. Always pass `--source` (`-Source` on Windows): without it the script downloads a build from Jan's servers, which July does not operate.
+Open a new terminal afterwards so the new `PATH` applies.
 
 ```bash
-jan cli agent rpc --help
+july cli agent rpc --help
 ```
 
 If you already have a runtime built from a current checkout, skip its installation.
 
 ### Connect a model
 
-Sign in to Tokamak:
+Sign in to a provider. `july login` asks which one:
 
 ```bash
-jan login
+july login
 ```
 
 Or [configure your own provider](Agent-Quickstart#connect-a-provider). Both the CLI and ADK
@@ -110,9 +110,9 @@ TypeScript uses the same API; the installed package includes type declarations.
 | Problem | What to do |
 | --- | --- |
 | Cannot find `@janhq/adk` | Run the `npm install` command above in `july-js-demo`, and keep `hello.mjs` there. |
-| Cannot start `jan` | Add it to PATH, or pass its absolute path as `JanRuntime.start({ bin: '/path/to/jan' })`. |
+| Cannot start `july` | Add it to PATH, or pass its absolute path as `JanRuntime.start({ bin: '/path/to/july' })`. |
 | Unknown `rpc` command or protocol mismatch | Rebuild the runtime from a current checkout (see above), then retry startup. |
-| No model, authentication error, or provider error | Run `jan login` or fix the provider configuration. A model override must name a model that provider serves. |
+| No model, authentication error, or provider error | Run `july login` or fix the provider configuration. A model override must name a model that provider serves. |
 
 See [Process & failures](Agent-Adk-Runtime) for error handling in an application.
 

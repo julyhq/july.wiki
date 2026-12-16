@@ -43,7 +43,7 @@ You can run the same validator yourself with `validateManifest` from
 
 | Field | Type | Rules |
 |---|---|---|
-| `id` | string | Required. `<publisher>.<name>`: two parts of 2-39 lowercase letters, digits and dashes, each starting with a letter or digit, joined by one dot. Windows device names (`con`, `nul`, `com1`, ...) are not allowed as parts. Ids starting with `jan.` are reserved for built-in extensions. |
+| `id` | string | Required. `<publisher>.<name>`: two parts of 2-39 lowercase letters, digits and dashes, each starting with a letter or digit, joined by one dot. Windows device names (`con`, `nul`, `com1`, ...) are not allowed as parts. Ids starting with `july.` are reserved for built-in extensions. |
 | `displayName` | string | Required, non-empty. |
 | `description` | string | Optional, non-empty. |
 | `publisher` | string | Required, non-empty. |

@@ -81,15 +81,15 @@ allow_write = []
 
 The shell tool is named `shell`; it used to be `bash`, and that name is no longer recognised.
 Rename `bash` to `shell` wherever you name the tool: `allow`, `deny`, hook matchers and a
-subagent's `allowed_tools`. An old `deny = ["bash"]` matches nothing. The `jan` CLI warns about
+subagent's `allowed_tools`. An old `deny = ["bash"]` matches nothing. The `july` CLI warns about
 each such `[tools]` entry when a run starts (the desktop app does not read `[tools]`), and every
-surface refuses a subagent whose `allowed_tools` still says `bash`. `jan mcp serve --tool bash`
+surface refuses a subagent whose `allowed_tools` still says `bash`. `july mcp serve --tool bash`
 says so too.
 
 The memory tools `memory_write`, `memory_read` and `memory_list` are now one tool, `memory`. An old
 name in `allow`, `deny` or a hook matcher keeps applying, to the whole `memory` tool: a
 `deny = ["memory_write"]` now denies every memory op, reads included. The same holds for a broader
-glob that used to catch an old name: `deny = ["*write*"]` still denies `memory`. The `jan` CLI
+glob that used to catch an old name: `deny = ["*write*"]` still denies `memory`. The `july` CLI
 reports each such entry when a run starts; rename an old name to `memory`.
 
 ## The shell sandbox
@@ -116,7 +116,7 @@ normal environment (an escalated command of a read-only subagent still runs conf
 package cache). July does not clean this folder; delete it to reclaim the space.
 
 While the sandbox is on, July's own home, `~/.jan`, is hidden from every tool and from the shell,
-even when you run `jan` from your home directory. It holds `config.toml` (provider keys and hooks)
+even when you run `july` from your home directory. It holds `config.toml` (provider keys and hooks)
 and each project's `agent.toml`, memory and threads, so no approval can open it: file tools refuse
 the path, `ls`, `find` and `grep` leave it out, and the shell sees an empty directory. The agent
 still reaches memory and skills through its `memory_*` and `skill_*` tools. A git worktree July
@@ -127,7 +127,7 @@ Whether it is on depends on the surface:
 | Surface | Sandbox | Can it be changed? |
 | --- | --- | --- |
 | Desktop chat agent | Always on | No. If no sandbox can be established, `shell` is withheld rather than run unconfined |
-| `jan` CLI and console | **Off by default** | Yes, see below |
+| `july` CLI and console | **Off by default** | Yes, see below |
 
 The CLI runs unconfined because it is a coding agent in your own project, started from your own
 terminal - the same trust `make`, `git push`, or any other tool you run there already has - and
@@ -146,8 +146,8 @@ at all - `--safe`, `--sandbox`, or both are how you change that.
 Three levels, most specific first:
 
 ```bash
-jan --sandbox                    # this session only
-jan --no-sandbox                 # this session only, overriding a setting below
+july --sandbox                    # this session only
+july --no-sandbox                 # this session only, overriding a setting below
 ```
 
 ```toml
@@ -165,7 +165,7 @@ A flag beats the project file, which beats the global setting, which beats the d
 works in both directions, which is why `--no-sandbox` exists: without it, turning confinement on
 permanently would leave no way to run a single command without it.
 
-`jan cli agent status` reports what a run would actually do:
+`july cli agent status` reports what a run would actually do:
 
 ```json
 "sandbox": { "enabled": false, "backend": "bubblewrap" }
@@ -196,7 +196,7 @@ An approved command runs with your own access, like a command you typed. The min
 - **It is never auto-approved.** Running without `--safe` approves tools that run *inside* the
   sandbox, not a request to leave it, so the prompt still appears.
 - **There is no "allow always".** Each escalation is answered on its own.
-- **Where nobody can answer, it is refused.** That covers a headless `jan cli agent run` reading
+- **Where nobody can answer, it is refused.** That covers a headless `july cli agent run` reading
   from a pipe or CI, and a subagent whose parent cannot be asked. The command does not run at all,
   and the model is told how you could enable it.
 - **The desktop never escalates.** Its chat sandbox is throwaway by design.
@@ -209,7 +209,7 @@ For unattended runs that accept the risk, allow escalation without a prompt. Nob
 the command, so any escalated command can reach everything you can, `~/.jan` included:
 
 ```bash
-jan cli agent run --sandbox --allow-escalation "..."
+july cli agent run --sandbox --allow-escalation "..."
 ```
 
 ```toml
@@ -277,7 +277,7 @@ command has whatever network access you do. The two surfaces default differently
 | Surface | How to set network access | Default |
 | --- | --- | --- |
 | Desktop chat agent | The chat-screen tools toggle (`agent_tools`). Per session, in the UI | Off |
-| `jan cli` code-screen agent | `[tools].allow_network` in the project's `agent.toml` | On |
+| `july cli` code-screen agent | `[tools].allow_network` in the project's `agent.toml` | On |
 
 The split is deliberate. The desktop chat agent is ephemeral, so it stays offline unless you opt in.
 The CLI is a coding agent in your own project, where one that cannot `curl`, `git fetch`, or install
@@ -298,7 +298,7 @@ a subset of what the parent could, so delegation can't be used to escape this po
 ## Turning the prompts on
 
 Approval prompts are opt-in: by default every call above is auto-approved. Start the session with
-`jan --safe` to be asked instead. See [run modes](Agent-Run-Modes).
+`july --safe` to be asked instead. See [run modes](Agent-Run-Modes).
 
 > **Note**
 >

@@ -8,7 +8,7 @@ It uses the providers you have already configured in July, so if you're a July u
 nothing new to sign up for.
 
 ```bash
-jan
+july
 ```
 
 That single command opens the interactive console in whatever directory you're in.
@@ -45,7 +45,7 @@ are all shared, so anything you set up in one is already there in the other.
 ```bash
 git clone https://github.com/julyhq/july
 cd july
-scripts/install-jan-agent.sh --source
+scripts/install-july-agent.sh
 ```
 
 It installs to `~/.local/bin` by default. Choose another directory with `--dir DIR` or `JAN_INSTALL_DIR`, and make sure the directory is on your `PATH`.
@@ -55,21 +55,17 @@ It installs to `~/.local/bin` by default. Choose another directory with `--dir D
 ```powershell
 git clone https://github.com/julyhq/july
 cd july
-.\scripts\install-jan-agent.ps1 -Source -AddToPath
+.\scripts\install-july-agent.ps1 -AddToPath
 ```
 
 It installs to `%USERPROFILE%\.local\bin`. `-AddToPath` adds that directory to your user `PATH`; open a new terminal afterwards.
 
-> **Warning**
->
-> Always use `--source` (`-Source` on Windows). Without it, the script downloads a build from Jan's servers, which July does not operate.
-
-Source builds don't self-update: `jan update` does nothing for them. To update, pull the repository and run the script again.
+Source builds don't self-update: `july update` does nothing for them. To update, pull the repository and run the script again.
 
 Then check it landed:
 
 ```bash
-jan --version
+july --version
 ```
 
 The [Quickstart](Agent-Quickstart) covers connecting a provider and finishing a first task.
@@ -90,7 +86,7 @@ Looking for the desktop app instead? See [Install on macOS](Desktop-Install-Mac)
 >
 > July agent ships no inference engine of its own, so a model always runs somewhere else. That can be a
 > cloud provider, or your own machine - point it at any OpenAI-compatible endpoint, such as July
-> Desktop's [local API server](Desktop-Api-Server), with `jan config set --base-url`.
+> Desktop's [local API server](Desktop-Api-Server), with `july config set --base-url`.
 
 
 ## Get started
@@ -110,11 +106,11 @@ shell commands are not sandboxed by default, so one runs with your own access.
 
 Three ways to change that:
 
-- **Plan mode** (`jan --plan`) makes the session read-only. The agent investigates and proposes, but
+- **Plan mode** (`july --plan`) makes the session read-only. The agent investigates and proposes, but
   cannot change anything.
-- **Safe mode** (`jan --safe`) asks before every write and shell command, instead of auto-approving
+- **Safe mode** (`july --safe`) asks before every write and shell command, instead of auto-approving
   them.
-- **Sandbox** (`jan --sandbox`) confines shell commands to the project with an OS sandbox. Off by
+- **Sandbox** (`july --sandbox`) confines shell commands to the project with an OS sandbox. Off by
   default on the CLI, always on in the desktop app.
 
 See [Tools & permissions](Agent-Permissions) for the full picture.

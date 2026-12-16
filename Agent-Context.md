@@ -8,7 +8,7 @@ summarizing the older part of the conversation rather than failing.
 The header carries live usage:
 
 ```
- jan agent   tokamak-1-preview   10:40:49   turn 1/400   ctx 6K/128K fallback   30.1/s   [ready]
+ july agent  tokamak-1-preview   10:40:49   turn 1/400   ctx 6K/128K fallback   30.1/s   [ready]
 ```
 
 `ctx 6K/128K` is context used against the window, and the word after it says where the window size
@@ -90,7 +90,7 @@ In order of precedence:
 4. A conservative 128K fallback for a model nothing recognizes.
 
 The header names which one is in force (`ctx 6K/1000K provider`). Refreshing the model list with
-<kbd>Ctrl</kbd>+<kbd>R</kbd> in `/model` (or `jan cli models refresh`) is what populates step 2.
+<kbd>Ctrl</kbd>+<kbd>R</kbd> in `/model` (or `july cli models refresh`) is what populates step 2.
 
 ## Usage and cost
 

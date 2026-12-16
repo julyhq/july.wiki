@@ -45,7 +45,7 @@ hiccup, and so does the prefix your provider is caching.
 
 A stdio server inherits July's environment, minus the credentials July was given for its own gateway:
 `JAN_API_KEY`, `JAN_CUSTOM_HEADERS`, the `--provider`'s own `<PROVIDER>_API_KEY` (for example
-`TOKAMAK_API_KEY` under `jan --provider tokamak`), and, while July exports
+`TOKAMAK_API_KEY` under `july --provider tokamak`), and, while July exports
 [telemetry](Agent-Telemetry), the `OTEL_EXPORTER_OTLP_*HEADERS` variables. Everything else is
 inherited as before, so a server that reads `GITHUB_TOKEN`, or the key of a provider you did not
 name with `--provider`, keeps working. To hand a server one of the removed variables, set it in the
@@ -127,19 +127,19 @@ as missing, because wrapping it would put two credentials on one request.
 
 ### From the command line
 
-Add, list, edit, remove, and toggle servers headlessly with `jan cli mcp ...` - `jan cli mcp add
-files --command npx --arg -y --arg my-mcp`, `jan cli mcp list`, `jan cli mcp remove files`. See the
-[CLI reference](Agent-Cli#jan-cli-mcp).
+Add, list, edit, remove, and toggle servers headlessly with `july cli mcp ...` - `july cli mcp add
+files --command npx --arg -y --arg my-mcp`, `july cli mcp list`, `july cli mcp remove files`. See the
+[CLI reference](Agent-Cli#july-cli-mcp).
 
 ## Serving July's own tools
 
-The other direction: `jan mcp serve` exposes July's built-in tools - `read`, the memory and skill
+The other direction: `july mcp serve` exposes July's built-in tools - `read`, the memory and skill
 store, `web_search`, `web_fetch` - as an MCP server, so Claude Code, Codex CLI or any other MCP
-client can call them. See the [CLI reference](Agent-Cli#jan-mcp-serve) for every flag.
+client can call them. See the [CLI reference](Agent-Cli#july-mcp-serve) for every flag.
 
 ```bash
-jan mcp serve --project .              # stdio, what another agent spawns as a child process
-jan mcp serve --transport http         # loopback Streamable HTTP; prints its URL and bearer token
+july mcp serve --project .              # stdio, what another agent spawns as a child process
+july mcp serve --transport http         # loopback Streamable HTTP; prints its URL and bearer token
 ```
 
 The served tools run against **one project root**, fixed when the server starts, with the same path
@@ -172,7 +172,7 @@ the printed URL:
 ```json
 {
   "mcpServers": {
-    "jan": { "command": "jan", "args": ["mcp", "serve", "--project", "/path/to/project"] }
+    "july": { "command": "july", "args": ["mcp", "serve", "--project", "/path/to/project"] }
   }
 }
 ```

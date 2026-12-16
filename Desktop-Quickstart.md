@@ -60,4 +60,4 @@ Running your own server, or a provider July doesn't list? Connect any OpenAI- or
 - [Projects](Desktop-Projects): shared instructions and files for a group of conversations
 - [Assistants](Desktop-Assistants): reusable instructions
 - [MCP](Desktop-Mcp): connect external tools
-- [Agents and the `jan` CLI](Agent): run the agent from a terminal
+- [Agents and the `july` CLI](Agent): run the agent from a terminal

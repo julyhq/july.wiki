@@ -9,8 +9,8 @@ not a bug.
 ## Resuming
 
 ```bash
-jan -c                 # the most recent session
-jan --resume 3f7a91c2  # by id, or any unique prefix
+july -c                 # the most recent session
+july --resume 3f7a91c2  # by id, or any unique prefix
 ```
 
 From inside the console:
@@ -25,7 +25,7 @@ For a headless run the value form needs an equals sign, because `run` takes a po
 space-separated id would swallow:
 
 ```bash
-jan cli agent run --resume=3f7a91c2 "carry on"
+july cli agent run --resume=3f7a91c2 "carry on"
 ```
 
 > **Note**
@@ -68,9 +68,9 @@ as it was.
 At startup, to branch instead of continuing:
 
 ```bash
-jan -c --fork-session
-jan --resume 3f7a91c2 --fork-session
-jan cli agent run --resume=3f7a91c2 --fork-session "try it the other way"
+july -c --fork-session
+july --resume 3f7a91c2 --fork-session
+july cli agent run --resume=3f7a91c2 --fork-session "try it the other way"
 ```
 
 The branch keeps the transcript, tool calls and diffs of the turns it inherited, and records the
@@ -86,8 +86,8 @@ By default the agent edits your checkout in place. With a worktree it gets its o
 branch, so a run you don't like costs a `git branch -D` instead of a revert:
 
 ```bash
-jan --worktree            # this session only
-jan --no-worktree         # override a persistent setting
+july --worktree            # this session only
+july --no-worktree         # override a persistent setting
 ```
 
 Persistently:
@@ -163,10 +163,10 @@ the current turn ends, and the footer shows how many are waiting:
 Threads are readable without opening the console. Output is JSON, so it pipes into `jq`:
 
 ```bash
-jan cli threads list
-jan cli threads get <ID>
-jan cli threads messages <THREAD_ID>
-jan cli threads delete <ID>
+july cli threads list
+july cli threads get <ID>
+july cli threads messages <THREAD_ID>
+july cli threads delete <ID>
 ```
 
 ## What's stored

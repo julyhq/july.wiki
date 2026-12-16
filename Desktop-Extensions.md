@@ -7,7 +7,7 @@ index someone publishes.
 > **Note**
 >
 > Third-party extensions are a **desktop** feature (Windows, macOS, Linux). The
-> mobile apps do not run them, and the `jan` CLI has its own plugin system.
+> mobile apps do not run them, and the `july` CLI has its own plugin system.
 
 
 ## What an extension can do

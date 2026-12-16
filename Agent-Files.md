@@ -97,7 +97,7 @@ blocks the whole category, and that's the control to reach for when you want a h
 The agent can read images if your model supports vision:
 
 ```bash
-jan --image screenshot.png --task "why does this layout break?"
+july --image screenshot.png --task "why does this layout break?"
 ```
 
 Repeat `--image` for more than one, or paste from the clipboard with <kbd>Ctrl</kbd>+<kbd>V</kbd>

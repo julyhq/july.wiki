@@ -6,13 +6,13 @@ gets there.
 ## Adding one
 
 ```bash
-jan config set --provider anthropic --api-key sk-ant-...
+july config set --provider anthropic --api-key sk-ant-...
 ```
 
 Full form:
 
 ```bash
-jan config set \
+july config set \
   --provider openai \
   --api-key sk-... \
   --base-url https://api.openai.com/v1 \
@@ -46,14 +46,14 @@ of those names loses to July's value.
 ## Inspecting
 
 ```bash
-jan config list   # configured providers as JSON, keys redacted
-jan config path   # where that file lives
-jan cli models list
+july config list   # configured providers as JSON, keys redacted
+july config path   # where that file lives
+july cli models list
 ```
 
 > **Note**
 >
-> `jan config list` can report no providers while `jan cli models list` returns plenty. That isn't a
+> `july config list` can report no providers while `july cli models list` returns plenty. That isn't a
 > bug - the second includes providers inherited from July, which aren't stored in
 > `~/.jan/config.toml`.
 
@@ -82,14 +82,14 @@ models becomes selectable immediately, and one whose endpoint has gained models 
 picks them up. That automatic pass only ever *adds*: an id you configured by hand stays even if the
 endpoint stops listing it, since a permission-scoped key can answer with a subset. To take the
 endpoint's list as the truth and drop what it omits, ask for it - <kbd>Ctrl</kbd>+<kbd>R</kbd> in the
-picker, or `jan cli models refresh` headlessly. A refresh that retires the model `default_model`
+picker, or `july cli models refresh` headlessly. A refresh that retires the model `default_model`
 names says so in its summary.
 
 Providers inherited from July are never refreshed: there is no entry here to rewrite.
 
 Whatever the listing says about each model is cached in `~/.jan/model_catalog.json`. The context
 window drives the header gauge and compaction, and the per-token prices drive the cost lines in
-`/context` and `/usage`; the output cap is cached and echoed back by `jan cli models list`, but
+`/context` and `/usage`; the output cap is cached and echoed back by `july cli models list`, but
 nothing reads it yet. That file is only a cache: delete it and the next refresh rebuilds it.
 
 The same file also records which models refused the `reasoning_content` field the agent sends
@@ -109,15 +109,17 @@ accepts the field, remove the entry and start a new session:
 
 A session that is already running keeps what it learned until it exits.
 
-## Tokamak
-
-Signing in avoids managing a key yourself:
+## Signing in
 
 ```bash
-jan login
+july login
 ```
 
-Or `/login` from inside the console. The key is saved to `~/.jan/config.toml`.
+It asks which provider to sign in to: OpenAI (listed as Codex), Anthropic (listed as Claude), OpenCode, DeepSeek and Tokamak. None is preselected. Name one with `--provider <id>` (`openai`, `anthropic`, `opencode`, `deepseek` or `tokamak`) to skip the question. `/login` in the console also lets you pick.
+
+For every provider except Tokamak, you paste an API key, which July checks against the provider's model list before saving it to `~/.jan/config.toml`.
+
+Tokamak is a cloud model service run by Menlo Research, the company behind Jan. It is one optional provider among these, not part of July. It signs you in through your browser and saves the API key it issues; `--paste-token` lets you paste a key instead. See [Privacy](Desktop-Privacy#the-july-agent-and-hosted-providers).
 
 ## Where settings come from
 
@@ -125,7 +127,7 @@ Four sources, each beating the ones above it:
 
 | | Source | Notes |
 | --- | --- | --- |
-| 1 | `~/.jan/config.toml` | The base, and the only file `jan config set` writes |
+| 1 | `~/.jan/config.toml` | The base, and the only file `july config set` writes |
 | 2 | July's `settings.json` | Inherit-only. Adds providers you haven't configured here, never overwrites one you have, and is never written back to |
 | 3 | `[provider]` in a project's `agent.toml` | An explicit per-project choice, so it wins over both |
 | 4 | `--provider` / `--api-key` / `--base-url`, or `JAN_API_KEY` / `<PROVIDER>_API_KEY` / `JAN_BASE_URL` / `JAN_CUSTOM_HEADERS` | The most explicit and most ephemeral signal. See [Using a gateway](#using-a-gateway) |
@@ -146,8 +148,8 @@ export TOKAMAK_API_KEY="sk_live_..."
 export JAN_BASE_URL="https://api-stag.tokamak.sh/v1"
 export JAN_CUSTOM_HEADERS=$'X-Client-Name: my-launcher\nX-Team: infra'
 
-jan --provider tokamak --model tokamak/auto
-jan cli agent run --provider tokamak "fix the failing test"
+july --provider tokamak --model tokamak/auto
+july cli agent run --provider tokamak "fix the failing test"
 ```
 
 | Setting | Flag | Environment | Notes |
@@ -163,8 +165,8 @@ a surprise. So `JAN_BASE_URL` and `JAN_CUSTOM_HEADERS` are then ignored, and Jul
 you name none.
 
 The overrides last for the whole session: a reload after `/login` and the `/model` refresh keep
-the same key and base URL. They cover the console, `jan cli agent run` and `jan cli agent step`.
-`jan cli agent rpc` takes none, because an ADK host sets up its own providers.
+the same key and base URL. They cover the console, `july cli agent run` and `july cli agent step`.
+`july cli agent rpc` takes none, because an ADK host sets up its own providers.
 
 ### What stays in memory
 
@@ -195,7 +197,7 @@ Every inference request from the CLI carries:
 
 | Header | Value |
 | --- | --- |
-| `User-Agent` | `Jan-Agent/<version> (<os>; <arch>)` |
+| `User-Agent` | `July-Agent/<version> (<os>; <arch>)` |
 | `X-Client-Request-Id` | `jan-<session id>`, searchable in Tokamak's usage records |
 | `X-Session-Id` | `<session id>`, the same id without the prefix |
 
@@ -204,7 +206,7 @@ needs a header for inference usually needs it for the listing.
 
 ### Checking what a build supports
 
-`jan cli agent status --provider <id>` reports what this build can do, so a launcher can check
+`july cli agent status --provider <id>` reports what this build can do, so a launcher can check
 before it relies on anything:
 
 ```json
@@ -224,7 +226,7 @@ names only, never values.
 
 ### Tokamak on another deployment
 
-A native `jan login` (not a gateway session) follows `TOKAMAK_BASE_URL` for a dev or self-hosted
+A native `july login` (not a gateway session) follows `TOKAMAK_BASE_URL` for a dev or self-hosted
 deployment. A bare origin such as `https://api-stag.tokamak.sh` gets `/v1` appended. The sign-in and
 API-keys pages open on the matching web app: `api.` maps to the bare host and `api-<band>.` to
 `<band>.`. Set `TOKAMAK_WEB_URL` when the web app can't be derived that way, for example a local
@@ -236,7 +238,7 @@ Any OpenAI-compatible endpoint works, which includes a model running locally. Ju
 [local API server](Desktop-Api-Server) is the easy path:
 
 ```bash
-jan config set \
+july config set \
   --provider local \
   --base-url http://localhost:6767/v1 \
   --model my-local-model
@@ -269,5 +271,5 @@ models = ["gpt-4o"]
 ## Removing one
 
 ```bash
-jan config unset --provider openai
+july config unset --provider openai
 ```

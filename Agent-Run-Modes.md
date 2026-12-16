@@ -5,9 +5,9 @@ without you.
 
 | Mode | Reads | Writes and commands | Start with |
 | --- | --- | --- | --- |
-| Default | Free | Auto-approved | `jan` |
-| Safe | Free | Prompt for approval | `jan --safe` |
-| Plan | Free | Blocked | `jan --plan` |
+| Default | Free | Auto-approved | `july` |
+| Safe | Free | Prompt for approval | `july --safe` |
+| Plan | Free | Blocked | `july --plan` |
 
 ## Default
 
@@ -32,7 +32,7 @@ recreate, start with `--safe`.
 ## Safe mode
 
 ```bash
-jan --safe
+july --safe
 ```
 
 The agent reads freely and stops to ask before anything that changes your machine:
@@ -60,7 +60,7 @@ deleting one is refused until you leave plan mode, an automatic memory tidy wait
 `/memory tidy` is refused too. A tidy already running when you enter plan mode is stopped.
 
 ```bash
-jan --plan
+july --plan
 ```
 
 ```

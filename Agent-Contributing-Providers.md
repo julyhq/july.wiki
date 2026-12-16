@@ -1,7 +1,7 @@
 # Contributing a Provider
 
 July agent ships no inference engine, so every model runs through a provider. Most providers are OpenAI-compatible
-endpoints and need **no code at all** - the user configures them with `jan config set`. This guide covers the three
+endpoints and need **no code at all** - the user configures them with `july config set`. This guide covers the three
 levels of integration, from least to most code:
 
 1. A plain OpenAI-compatible endpoint - no Rust changes.
@@ -13,7 +13,7 @@ levels of integration, from least to most code:
 If the provider exposes an OpenAI- or Anthropic-compatible `chat/completions` endpoint, users configure it directly:
 
 ```bash
-jan config set \
+july config set \
   --provider myprovider \
   --api-key sk-... \
   --base-url https://api.myprovider.com/v1 \
@@ -33,7 +33,7 @@ provider appears in `/model` and `/settings`, and the agent resolves it like any
 ## 2. Adding it to the `/login` picker (one catalog entry)
 
 To let users sign in from `/login` (key entry + automatic `GET /models` discovery) instead of hand-writing config,
-add a `ProviderDefinition` to the catalog. One entry covers `jan /login`, model discovery on sign-in, and the
+add a `ProviderDefinition` to the catalog. One entry covers `july /login`, model discovery on sign-in, and the
 provider appearing in `/model`.
 
 Where: `src-tauri/src/core/cli/auth/mod.rs`, in `provider_catalog()`.
@@ -87,7 +87,7 @@ match api_type {
 3. Users then set the provider with that wire type:
 
 ```bash
-jan config set \
+july config set \
   --provider myprovider \
   --api-key sk-... \
   --base-url https://api.myprovider.com/v1 \

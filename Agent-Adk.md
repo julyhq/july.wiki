@@ -30,8 +30,8 @@ Your app + ADK  <->  July runtime  <->  Model provider
 | Piece | Its job |
 | --- | --- |
 | **ADK** | The JavaScript or Python library you import. It starts July, streams events and calls your tool handlers. |
-| **Runtime** | The separate `jan` executable. It manages conversations and the agent loop. |
-| **Model provider** | The service July sends model requests to. Configure a provider or sign in with `jan login`. |
+| **Runtime** | The separate `july` executable. It manages conversations and the agent loop. |
+| **Model provider** | The service July sends model requests to. Configure a provider or sign in with `july login`. |
 
 The runtime runs locally, but that does **not** mean inference runs locally. Your configured
 provider receives the prompt and the tool results you return to the model.
@@ -56,10 +56,10 @@ follow-up questions; create a new one for a separate conversation.
 
 ## What your build supports
 
-The ADK uses `jan cli agent rpc`. Check that your runtime has it:
+The ADK uses `july cli agent rpc`. Check that your runtime has it:
 
 ```bash
-jan cli agent rpc --help
+july cli agent rpc --help
 ```
 
 If the command is missing, rebuild the runtime from a current checkout. The ADK checks protocol compatibility when it starts the runtime. For negotiated capabilities and image limits, read `runtime.capabilities` and `runtime.limits` after ADK startup rather than assuming every build has the same features.

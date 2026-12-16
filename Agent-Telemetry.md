@@ -5,8 +5,8 @@ to a collector you run: an OpenTelemetry Collector, Grafana, Honeycomb, Datadog,
 that accepts OTLP/HTTP. A team can then see its token usage, cost, tool calls and errors across
 every machine and every session.
 
-It covers the TUI, `jan cli agent run` (including `--output-format stream-json`) and the
-`jan cli agent rpc` runtime the ADKs drive.
+It covers the TUI, `july cli agent run` (including `--output-format stream-json`) and the
+`july cli agent rpc` runtime the ADKs drive.
 
 > **Note**
 >
@@ -45,7 +45,7 @@ Then run the agent with telemetry on:
 export JAN_AGENT_ENABLE_TELEMETRY=1
 export OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318
 export OTEL_METRIC_EXPORT_INTERVAL=10000   # 10 s instead of 60 s while you try it out
-jan cli agent run "say hi"
+july cli agent run "say hi"
 ```
 
 The collector prints a `jan_agent.token.usage` metric and a `jan_agent.api_request` event. To
@@ -96,8 +96,8 @@ setup you already use for another agent works unchanged.
 | `TRACEPARENT` | none | W3C trace context of a caller's span. The `interaction` span becomes its child. |
 
 Everything is also exported when a run ends and when the process exits, with a 2-second limit on
-that final export. A short `jan cli agent run` or an ADK session that ends right away still reports.
-So does a process stopped by Ctrl-C or `SIGTERM`: `jan cli agent run` and `jan cli agent rpc`
+that final export. A short `july cli agent run` or an ADK session that ends right away still reports.
+So does a process stopped by Ctrl-C or `SIGTERM`: `july cli agent run` and `july cli agent rpc`
 export what is buffered, then exit as that signal would.
 
 ## Metrics
@@ -107,7 +107,7 @@ unless `OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE` asks for delta, where
 only what changed since the last export. Every point carries `session.id` unless
 `OTEL_METRICS_INCLUDE_SESSION_ID=false`, so a backend that sums points per session can fold all of
 them. Under delta, `jan_agent.telemetry.dropped` carries the session it happened in; drops before
-any session started are held and sent with the first one. `jan cli agent status` lists
+any session started are held and sent with the first one. `july cli agent status` lists
 `otlp-delta` in `capabilities` for builds that behave this way. When an RPC host archives a
 session, its series are sent one last time and then dropped, so a long-lived host doesn't keep
 exporting finished sessions.
@@ -185,7 +185,7 @@ The unit test `every_claude_code_signal_has_a_jan_equivalent_or_a_reason` (in
 
 ### End-to-end check
 
-`scripts/otel-e2e.sh` runs the built `jan` against a real OpenTelemetry Collector in Docker and a
+`scripts/otel-e2e.sh` runs the built `july` against a real OpenTelemetry Collector in Docker and a
 fake OpenAI-compatible model (no API key needed), then checks the collector's output for every
 metric, event and span above, and that every span sits under its interaction:
 
@@ -222,7 +222,7 @@ stdout.
 
 ## With the ADK
 
-The [TypeScript](Agent-Adk-Ts) and [Python](Agent-Adk-Python) ADKs start `jan` with
+The [TypeScript](Agent-Adk-Ts) and [Python](Agent-Adk-Python) ADKs start `july` with
 their own environment plus the `env` option, so either way works:
 
 ```ts

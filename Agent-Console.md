@@ -1,17 +1,17 @@
 # Using July agent
 
-Running `jan` with no subcommand opens the console. This is the main way to use July agent.
+Running `july` with no subcommand opens the console. This is the main way to use July agent.
 
 ```bash
-jan                 # the current directory
-jan --project ~/app # somewhere else
-jan --task "..."    # with a first message already sent
+july                 # the current directory
+july --project ~/app # somewhere else
+july --task "..."    # with a first message already sent
 ```
 
 ## The screen
 
 ```
- jan agent   tokamak-1-preview  effort medium   10:40:49   turn 1/400   ctx 6K/128K   30.1/s   [ready]
+ july agent  tokamak-1-preview  effort medium   10:40:49   turn 1/400   ctx 6K/128K   30.1/s   [ready]
 ─────────────────────────────────────────────────────────────────────────────────────
  MCP ready: sequential-thinking, serper
 
@@ -163,7 +163,7 @@ Providers cache the front of a request, so a turn that reuses it costs a fractio
 header carries the share of this session's prompt tokens that came from the cache:
 
 ```
- jan agent   tokamak-1-preview  effort medium   10:40:49   turn 1/400   ctx 6K/128K   cache 75%   [ready]
+ july agent  tokamak-1-preview  effort medium   10:40:49   turn 1/400   ctx 6K/128K   cache 75%   [ready]
 ```
 
 The segment appears only once a route has reported a cache field: a route that reports nothing shows
@@ -218,12 +218,12 @@ which is the default.
 Timed-out answers are marked in the tool result with `NOTE [ask_timeout]`, so the agent can tell
 they were auto-selected instead of typed by you.
 
-This does not apply to the tool-permission prompts from `jan --safe`; those never auto-approve. See
+This does not apply to the tool-permission prompts from `july --safe`; those never auto-approve. See
 [Approving work](#approving-work) and [Tool permissions](Agent-Permissions).
 
 ## Approving work
 
-Writes and shell commands are auto-approved. Start the console with `jan --safe` and they stop to
+Writes and shell commands are auto-approved. Start the console with `july --safe` and they stop to
 ask instead:
 
 ```
@@ -239,8 +239,8 @@ You see a diff for a file change, or the exact command for a shell call. Full de
 ## Getting your attention
 
 When a permission prompt or a question is waiting on you, the console rings the terminal bell and
-sets the window title to `Jan - action required`. While a turn runs the title shows a spinner, and
-it reads `Jan ready` once the session is idle. The bell rings once each time the console starts
+sets the window title to `July - action required`. While a turn runs the title shows a spinner, and
+it reads `July ready` once the session is idle. The bell rings once each time the console starts
 waiting on you, even when the terminal is in a background tab. Another prompt that queues behind one
 already on screen does not ring again; a question asked after the previous one is answered does.
 

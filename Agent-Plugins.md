@@ -43,13 +43,13 @@ compatibility: external commands, credentials, and provider approval may still b
 From the command line:
 
 ```bash
-jan plugin install <git-url>
-jan plugin install <git-url>#<ref>        # install a specific branch or tag
-jan plugin install <github-tree-url>      # install a plugin from a repo subdirectory
-jan plugin install <marketplace-name>     # resolve a name through your marketplace
-jan plugin list
-jan plugin remove <name>
-jan plugin search [query]
+july plugin install <git-url>
+july plugin install <git-url>#<ref>        # install a specific branch or tag
+july plugin install <github-tree-url>      # install a plugin from a repo subdirectory
+july plugin install <marketplace-name>     # resolve a name through your marketplace
+july plugin list
+july plugin remove <name>
+july plugin search [query]
 ```
 
 Inside the interactive agent, the equivalent commands are:
@@ -183,20 +183,20 @@ Descriptions and artifact names are shown only when a plugin name is requested. 
 The headless CLI uses the same compact table by default:
 
 ```bash
-jan plugin list --project ~/code/app
+july plugin list --project ~/code/app
 ```
 
 Use `--json` when complete plugin metadata or machine-readable output is needed:
 
 ```bash
-jan plugin list --project ~/code/app --json
+july plugin list --project ~/code/app --json
 ```
 
 Install and search continue to print JSON results:
 
 ```bash
-jan plugin install https://github.com/acme/release-tools --project ~/code/app
-jan plugin search prepare --project ~/code/app
+july plugin install https://github.com/acme/release-tools --project ~/code/app
+july plugin search prepare --project ~/code/app
 ```
 
 Removal is a directory delete under the same name guard as everything else in the agent: a name

@@ -86,7 +86,7 @@ shared config does not take the other hooks down with it - it is dropped, with a
 ```toml
 [[hooks]]
 event = "SessionEnd"
-command = "logger -t jan 'agent session finished'"
+command = "logger -t july 'agent session finished'"
 ```
 
 ## Fields
@@ -130,7 +130,7 @@ event has them:
 | `message_count` | `SessionStart`, `UserPromptSubmit`, `PreCompact` |
 
 The shell tool is named `shell` (formerly `bash`). A `matcher` or a script that tests `tool_name`
-for `bash` no longer matches it; change it to `shell`. A `bash` matcher is reported: by the `jan`
+for `bash` no longer matches it; change it to `shell`. A `bash` matcher is reported: by the `july`
 CLI when a run starts, and by the desktop app under each shell call. A script's `tool_name` check
 cannot be detected, so search your hooks for it.
 
@@ -220,11 +220,11 @@ reported the same way, once per run, before anything fires.
 
 ## Which surfaces fire hooks
 
-All of them. The `jan` CLI and the interactive TUI, the OpenAI-compatible API server, subagent runs,
+All of them. The `july` CLI and the interactive TUI, the OpenAI-compatible API server, subagent runs,
 and the desktop app share one resolution path, so a hook you configure cannot silently be live on one
 surface and dead on another.
 
-- `jan` CLI and TUI: the project's three layers, resolved from the project root
+- `july` CLI and TUI: the project's three layers, resolved from the project root
 - API server: the same, for the project a request runs against
 - [Subagents](Agent-Subagents): a subagent run resolves the same hooks as its parent, so a
   `PreToolUse` veto cannot be escaped by delegating the call
@@ -299,10 +299,10 @@ tools = false    # withhold every plugin-declared tool from the model
 
 ## Debugging
 
-`jan cli agent status` lists every resolved hook, in merge order, with the file it came from:
+`july cli agent status` lists every resolved hook, in merge order, with the file it came from:
 
 ```bash
-jan cli agent status --project ~/code/app
+july cli agent status --project ~/code/app
 ```
 
 ```json

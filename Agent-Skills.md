@@ -17,7 +17,7 @@ Skills come from three places. On a name collision the earlier one wins:
    └── add-migration.md                   # flat form
 2. ~/.jan/projects/<slug>/plugins/<P>/    plugin skills, always named <P>:<name>
 3. ~/.jan/skills/                         user: every project on this machine
-4. jan                                    built-in onboarding skill
+4. july                                    built-in onboarding skill
 ```
 
 Put a skill in `~/.jan/skills/` to use it from every project. A project skill with the same name

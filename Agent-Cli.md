@@ -1,11 +1,11 @@
 # CLI Reference
 
-`jan` with no subcommand opens the [interactive console](Agent-Console). Everything else is
+`july` with no subcommand opens the [interactive console](Agent-Console). Everything else is
 non-interactive, for scripts and CI.
 
 ```bash
-jan [OPTIONS]
-jan <COMMAND>
+july [OPTIONS]
+july <COMMAND>
 ```
 
 ## Opening the console
@@ -33,16 +33,16 @@ jan <COMMAND>
 | `--base-url <URL>` | Base URL for the `--provider` named, e.g. a gateway. Requires `--provider`. See [Using a gateway](Agent-Providers#using-a-gateway) |
 
 ```bash
-jan                                     # current directory
-jan --project ~/code/app                # somewhere else
-jan --task "fix the failing test"       # with a first message
-jan -c                                  # resume the latest session
-jan --resume 3f7a91c2                   # resume by id prefix
-jan --plan                              # read-only
-jan --safe                              # ask before writes and shell commands
-jan --sandbox                           # confine shell commands to the project
-jan -c --fork-session                   # branch the latest session into a new one
-jan --worktree                          # work in a dedicated checkout, not yours
+july                                     # current directory
+july --project ~/code/app                # somewhere else
+july --task "fix the failing test"       # with a first message
+july -c                                  # resume the latest session
+july --resume 3f7a91c2                   # resume by id prefix
+july --plan                              # read-only
+july --safe                              # ask before writes and shell commands
+july --sandbox                           # confine shell commands to the project
+july -c --fork-session                   # branch the latest session into a new one
+july --worktree                          # work in a dedicated checkout, not yours
 ```
 
 > **Warning**
@@ -54,7 +54,7 @@ jan --worktree                          # work in a dedicated checkout, not your
 > [tool permissions](Agent-Permissions#the-shell-sandbox).
 
 
-## `jan cli agent`
+## `july cli agent`
 
 Run the agent without a UI. This is the form to use in scripts.
 
@@ -73,11 +73,11 @@ bounded by `--max-turns` or by cancelling it.
 
 
 ```bash
-jan cli agent run "fix the failing test in tests/auth"
-jan cli agent run --project ~/code/app "update the changelog"
-jan cli agent run --model gpt-4o "add unit tests for the parser"
-jan cli agent run --safe "run the migration"   # approve each step
-jan cli agent run --max-turns 5 --max-session-tokens 20000 "triage the build failure"
+july cli agent run "fix the failing test in tests/auth"
+july cli agent run --project ~/code/app "update the changelog"
+july cli agent run --model gpt-4o "add unit tests for the parser"
+july cli agent run --safe "run the migration"   # approve each step
+july cli agent run --max-turns 5 --max-session-tokens 20000 "triage the build failure"
 ```
 
 | Flag | Description |
@@ -116,7 +116,7 @@ jan cli agent run --max-turns 5 --max-session-tokens 20000 "triage the build fai
 run finishes. Progress and diagnostics still go to stderr, so stdout is safe to pipe into `jq`.
 
 ```bash
-jan cli agent run --output-format json "review auth.rs" | jq -r .result
+july cli agent run --output-format json "review auth.rs" | jq -r .result
 ```
 
 ```json
@@ -362,7 +362,7 @@ A prompt is a `permission_request` with `prompt_kind: "mcp"`, naming the adverti
 `host__<name>`. With `--host-gate` none is raised for any host tool, because your `tool_request`
 handler is the gate. The deny list applies to every class. The `init` handshake echoes the schemas
 actually advertised in `tool_specs`, so a tool you declared that is missing there was withheld by
-policy and will never be called. Host tools are never served by `jan mcp serve`.
+policy and will never be called. Host tools are never served by `july mcp serve`.
 
 A request you should no longer answer is withdrawn with a record, printed before the final `result`:
 
@@ -419,7 +419,7 @@ What a client may assume, for `protocol_version` 1:
 The version is bumped only for a change a v1 consumer cannot survive: a renamed or removed tag, a
 removed field, or a new meaning for an existing one. Adding a field is not a bump.
 
-Both directions of this channel are published as a JSON Schema by `jan cli agent schema`, so a
+Both directions of this channel are published as a JSON Schema by `july cli agent schema`, so a
 client validates against the types instead of re-declaring them (see [`schema`](#schema)).
 
 ### `step`
@@ -427,7 +427,7 @@ client validates against the types instead of re-declaring them (see [`schema`](
 Run a single turn. Useful when debugging a prompt or a tool.
 
 ```bash
-jan cli agent step "list the files you would change"
+july cli agent step "list the files you would change"
 ```
 
 ### `status`
@@ -435,9 +435,9 @@ jan cli agent step "list the files you would change"
 Print the resolved project config and available providers as JSON.
 
 ```bash
-jan cli agent status
-jan cli agent status --project ~/code/app
-jan cli agent status --provider tokamak   # as a launched session would resolve it
+july cli agent status
+july cli agent status --project ~/code/app
+july cli agent status --provider tokamak   # as a launched session would resolve it
 ```
 
 It takes the same `--provider`, `--api-key` and `--base-url` flags as `run`. The top-level
@@ -447,11 +447,11 @@ It takes the same `--provider`, `--api-key` and `--base-url` flags as `run`. The
 
 ### `rpc`
 
-Run one long-lived July process with multiple addressable sessions over LF-delimited JSON-RPC on stdin/stdout. `jan cli agent rpc` prints **protocol lines only** to stdout. The first request is `initialize` with `protocolVersion: 1` and a `clientInfo` name/version; wait for its response, then send the `initialized` notification before any other method. Calling a method early returns `-32002`.
+Run one long-lived July process with multiple addressable sessions over LF-delimited JSON-RPC on stdin/stdout. `july cli agent rpc` prints **protocol lines only** to stdout. The first request is `initialize` with `protocolVersion: 1` and a `clientInfo` name/version; wait for its response, then send the `initialized` notification before any other method. Calling a method early returns `-32002`.
 
 ```bash
-jan cli agent rpc
-jan cli agent rpc-schema   # generated request/event schemas on stdout
+july cli agent rpc
+july cli agent rpc-schema   # generated request/event schemas on stdout
 ```
 
 One client flow:
@@ -479,8 +479,8 @@ every machine, and it is the same document for a client that validates `stream-j
 one that writes stdin messages.
 
 ```bash
-jan cli agent schema                              # stdout
-jan cli agent schema --out protocol/schema.json   # or a file
+july cli agent schema                              # stdout
+july cli agent schema --out protocol/schema.json   # or a file
 ```
 
 The document has two root properties:
@@ -508,12 +508,12 @@ byte-identical rather than a diff.
 
 Print the RPC surface as a JSON Schema document, generated from the Rust types that deserialize each
 request. Like `schema`, no project and no provider are involved. It describes this surface only: the
-`stream-json` records are in `protocol/schema.json`, and ACP (`jan acp`) uses the
+`stream-json` records are in `protocol/schema.json`, and ACP (`july acp`) uses the
 upstream [ACP schema](https://agentclientprotocol.com) rather than one of its own.
 
 ```bash
-jan cli agent rpc-schema                                  # stdout
-jan cli agent rpc-schema --out protocol/rpc-schema.json   # or a file
+july cli agent rpc-schema                                  # stdout
+july cli agent rpc-schema --out protocol/rpc-schema.json   # or a file
 ```
 
 | Property | Contents |
@@ -535,17 +535,17 @@ declares. The integration test then calls every method the document names and re
 is not `-32601`, so the artifact cannot offer a verb the server does not dispatch. CI regenerates both
 this document and `protocol/schema.json` in one job and fails on a diff.
 
-## `jan plugin`
+## `july plugin`
 
 Manage project-local plugins without the interactive console. Plugin commands use
 the `plugins/` folder of the project's store (`~/.jan/projects/<slug>/`) for `--project` (default `.`) and print JSON for list, install, and search.
 
 ```bash
-jan plugin list
-jan plugin install https://github.com/acme/release-tools
-jan plugin install https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup
-jan plugin remove release-tools
-jan plugin search prepare
+july plugin list
+july plugin install https://github.com/acme/release-tools
+july plugin install https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup
+july plugin remove release-tools
+july plugin search prepare
 ```
 
 Direct git URLs, optional `#ref` suffixes, marketplace names, and GitHub tree URLs selecting a
@@ -557,15 +557,15 @@ marketplace = "https://example.com/jan-plugins/index.json"
 ```
 
 
-## `jan config`
+## `july config`
 
 Manage provider credentials in `~/.jan/config.toml`.
 
 ```bash
-jan config set --provider openai --api-key sk-... --base-url https://api.openai.com/v1 --model gpt-4o
-jan config unset --provider openai
-jan config list    # JSON, API keys redacted
-jan config path    # print the file path, scaffolding a template if absent
+july config set --provider openai --api-key sk-... --base-url https://api.openai.com/v1 --model gpt-4o
+july config unset --provider openai
+july config list    # JSON, API keys redacted
+july config path    # print the file path, scaffolding a template if absent
 ```
 
 | `set` flag | Description |
@@ -578,33 +578,41 @@ jan config path    # print the file path, scaffolding a template if absent
 
 See [Configuration](Agent-Providers).
 
-## `jan login`
+## `july login`
 
-Sign in to Tokamak and save the API key to `~/.jan/config.toml`.
+Sign in to a cloud provider and save its API key to `~/.jan/config.toml`.
 
 ```bash
-jan login
+july login                        # asks which provider
+july login --provider anthropic
 ```
 
-## `jan cli threads`
+| Flag | |
+| --- | --- |
+| `--provider <ID>` | `openai`, `anthropic`, `opencode`, `deepseek` or `tokamak`. Asked for when omitted |
+| `--paste-token` | Tokamak only: paste an API key instead of approving in the browser. Without `--provider`, this flag selects Tokamak |
+
+When standard input is piped, the key is read from it and `--provider` (or `--paste-token`) is required. See [Signing in](Agent-Providers#signing-in).
+
+## `july cli threads`
 
 Inspect saved conversations. Output is JSON, so it pipes into `jq`.
 
 ```bash
-jan cli threads list
-jan cli threads get <ID>
-jan cli threads messages <THREAD_ID>
-jan cli threads delete <ID>
+july cli threads list
+july cli threads get <ID>
+july cli threads messages <THREAD_ID>
+july cli threads delete <ID>
 ```
 
-## `jan cli worktrees`
+## `july cli worktrees`
 
 See and prune the checkouts subagents left under `~/.jan/worktrees/<project>/` and their shared
 build cache. The agent cannot clean these itself: its sandbox mounts `~/.jan` read-only.
 
 ```bash
-jan cli worktrees list [--project <DIR>] [--json]
-jan cli worktrees prune [--project <DIR>] [--build-cache] [--all --yes]
+july cli worktrees list [--project <DIR>] [--json]
+july cli worktrees prune [--project <DIR>] [--build-cache] [--all --yes]
 ```
 
 `list` prints each checkout's branch, size and state (in use by a live session, holds uncommitted
@@ -629,12 +637,12 @@ commits not in your repository included; committed branches are still brought ba
 checkout with uncommitted work whose branch cannot be brought back is kept. A checkout a live
 session holds is never removed.
 
-## `jan cli models`
+## `july cli models`
 
 Print every configured provider's models as JSON, keys redacted.
 
 ```bash
-jan cli models list
+july cli models list
 ```
 
 ```json
@@ -663,7 +671,7 @@ jan cli models list
 ```
 
 This includes providers inherited from July, so it can list models even when
-`jan config list` shows none of its own.
+`july config list` shows none of its own.
 
 `info` carries whatever the provider published about the model the last time its list was
 refreshed - context window, output cap, per-token prices. It is absent for an endpoint that lists
@@ -676,8 +684,8 @@ A provider's model list is recorded when you sign in, and a gateway gains and re
 that. Re-read it:
 
 ```bash
-jan cli models refresh                    # every provider in ~/.jan/config.toml
-jan cli models refresh --provider tokamak # just one
+july cli models refresh                    # every provider in ~/.jan/config.toml
+july cli models refresh --provider tokamak # just one
 ```
 
 Each provider's stored list is **replaced** with what its endpoint serves now, and the per-model
@@ -689,7 +697,7 @@ provider could not be listed - including a `--provider` that names nothing refre
 partial refresh is never reported as a complete one.
 
 Only providers with an entry in `~/.jan/config.toml` are refreshed. A provider inherited from July
-Desktop has nothing here to rewrite, so it is left alone; add it with `jan config set` first if you
+Desktop has nothing here to rewrite, so it is left alone; add it with `july config set` first if you
 want its list kept current.
 
 The interactive console refreshes too, more cautiously: opening `/model` re-lists each provider once
@@ -698,7 +706,7 @@ permission-scoped key or a paginated gateway can answer with a subset, and merel
 should not delete a model you configured by hand). The picker's note names how many were kept that
 way. <kbd>Ctrl</kbd>+<kbd>R</kbd> inside the picker runs the full replacing refresh on demand.
 
-## `jan cli mcp`
+## `july cli mcp`
 
 Manage Model Context Protocol servers in the shared `mcp_config.json` -- the same store July
 Desktop and the interactive console read. Servers you add or enable here are available in both.
@@ -706,24 +714,24 @@ Desktop and the interactive console read. Servers you add or enable here are ava
 The desktop-only `Jan Browser MCP` bridge is never listed or editable from the CLI.
 
 ```bash
-jan cli mcp list                            # JSON, env/header values redacted
-jan cli mcp list --show-secrets             # include secret values
-jan cli mcp get <NAME>                      # one server's full config
-jan cli mcp add <NAME> --command npx --arg -y --arg my-mcp
-jan cli mcp remove <NAME>
-jan cli mcp enable <NAME>                   # connect on the next session
-jan cli mcp disable <NAME>
+july cli mcp list                            # JSON, env/header values redacted
+july cli mcp list --show-secrets             # include secret values
+july cli mcp get <NAME>                      # one server's full config
+july cli mcp add <NAME> --command npx --arg -y --arg my-mcp
+july cli mcp remove <NAME>
+july cli mcp enable <NAME>                   # connect on the next session
+july cli mcp disable <NAME>
 ```
 
 A stdio server needs a command and optional args; an `http`/`sse` server needs a URL.
 
 ```bash
 # stdio (the default transport)
-jan cli mcp add files --command npx --arg -y --arg @modelcontextprotocol/server-filesystem \
+july cli mcp add files --command npx --arg -y --arg @modelcontextprotocol/server-filesystem \
   --env FOO=bar
 
 # http, with a header and marked active immediately
-jan cli mcp add exa --type http --url https://mcp.exa.ai/mcp --header Authorization=Bearer-secret \
+july cli mcp add exa --type http --url https://mcp.exa.ai/mcp --header Authorization=Bearer-secret \
   --active
 ```
 
@@ -742,16 +750,16 @@ added servers default to inactive, so they are persisted but not connected until
 
 See [MCP](Agent-Mcp).
 
-## `jan mcp serve`
+## `july mcp serve`
 
 The other direction: serve July's own built-in tools to another MCP client. One project root, fixed
 at startup; a path argument that escapes it is refused.
 
 ```bash
-jan mcp serve --project .                   # stdio, for a client that spawns it as a child
-jan mcp serve --transport http              # loopback HTTP; prints its URL and bearer token
-jan mcp serve --allow-write --allow-exec    # add the mutating and shell tools
-jan mcp serve --tool read --tool grep       # narrow the set
+july mcp serve --project .                   # stdio, for a client that spawns it as a child
+july mcp serve --transport http              # loopback HTTP; prints its URL and bearer token
+july mcp serve --allow-write --allow-exec    # add the mutating and shell tools
+july mcp serve --tool read --tool grep       # narrow the set
 ```
 
 | Flag | Description |
@@ -770,7 +778,7 @@ than blocking. On `http` the listener is loopback-only and every request must ca
 
 See [Serving July's own tools](Agent-Mcp#serving-julys-own-tools).
 
-## `jan acp`
+## `july acp`
 
 **Experimental.** Serves the agent over the [Agent Client Protocol](https://agentclientprotocol.com)
 on stdio, so Zed, JetBrains and other ACP editors can run it. The command is hidden from `--help`
@@ -778,26 +786,26 @@ and is off unless you set `JAN_EXPERIMENTAL_ACP=1` or add `[experimental] acp = 
 `~/.jan/config.toml`. Without either, it exits with status 2.
 
 ```bash
-JAN_EXPERIMENTAL_ACP=1 jan acp           # what an editor spawns
-JAN_EXPERIMENTAL_ACP=1 jan acp --login   # the sign-in an ACP client runs in a terminal
+JAN_EXPERIMENTAL_ACP=1 july acp           # what an editor spawns
+JAN_EXPERIMENTAL_ACP=1 july acp --login   # the sign-in an ACP client runs in a terminal
 ```
 
 See [Editors (ACP)](Agent-Acp) for editor setup and the supported surface.
 
-## `jan update`
+## `july update`
 
 Update the binary to the latest build of the channel it was built for.
 
 ```bash
-jan update
-jan update --check   # report without installing
-jan update --force   # reinstall even if current
+july update
+july update --check   # report without installing
+july update --force   # reinstall even if current
 ```
 
 > **Note**
 >
-> Builds compiled from source have no update channel embedded, so `jan update` will say so rather than
-> doing anything. Re-run the installer with `--source` to rebuild.
+> Builds compiled from source have no update channel embedded, so `july update` will say so rather than
+> doing anything. Re-run the installer to rebuild.
 
 
 ## Environment variables
@@ -811,7 +819,7 @@ jan update --force   # reinstall even if current
 | `TOKAMAK_BASE_URL` | Tokamak deployment for sign-in and account calls; `/v1` is appended to a bare origin |
 | `TOKAMAK_WEB_URL` | Tokamak web app for the sign-in and API-keys pages, when it can't be derived from the API host |
 | `JAN_INSTALL_DIR` | Install directory used by the install script |
-| `JAN_EXPERIMENTAL_ACP` | `1` allows the experimental `jan acp` server; `0` blocks it even if `[experimental] acp` is set |
+| `JAN_EXPERIMENTAL_ACP` | `1` allows the experimental `july acp` server; `0` blocks it even if `[experimental] acp` is set |
 
 ## Using it in CI
 
@@ -820,7 +828,7 @@ A headless run with credentials from the environment and no prompts:
 ```bash
 export ANTHROPIC_API_KEY="$SECRET_KEY"
 
-jan cli agent run \
+july cli agent run \
   --project . \
   --provider anthropic \
   "update the changelog for the current release"

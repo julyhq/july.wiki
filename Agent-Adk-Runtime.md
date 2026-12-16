@@ -99,11 +99,11 @@ answer does not prove an action never ran.
 
 ## Choose which runtime to start
 
-The ADK needs the `jan` runtime. It finds one, in this order:
+The ADK needs the `july` runtime. It finds one, in this order:
 
 1. the `bin` option you pass to `JanRuntime.start` (an absolute path),
 2. the `JAN_BIN` environment variable,
-3. `jan` on your `PATH`.
+3. `july` on your `PATH`.
 
 Build a runtime from your checkout as described in the quickstarts, then pass its path when it isn't on `PATH`:
 
@@ -112,7 +112,7 @@ Build a runtime from your checkout as described in the quickstarts, then pass it
 ```js
 import { JanRuntime } from '@janhq/adk'
 
-const runtime = await JanRuntime.start({ bin: '/path/to/jan' })
+const runtime = await JanRuntime.start({ bin: '/path/to/july' })
 try {
   console.log(runtime.serverInfo)
 } finally {
@@ -125,20 +125,20 @@ try {
 ```python
 from jan_adk import JanRuntime
 
-with JanRuntime.start(bin="/path/to/jan") as runtime:
+with JanRuntime.start(bin="/path/to/july") as runtime:
     print(runtime.server_info)
 ```
 
-> **Warning**
+> **Note**
 >
-> The ADK also has `installRuntime()` (JavaScript) and `install_runtime()` (Python). They download a prebuilt runtime from the channel Jan publishes, not from a July server. July does not use them. Build the runtime yourself instead.
+> The ADK also has `installRuntime()` (JavaScript) and `install_runtime()` (Python). They install from a manifest you name; there is no default, because July publishes no runtime builds. Build the runtime from source instead.
 
 The runtime does not configure a model provider. Use its `login` or `config set` command for that.
 
 ## Working directly with the CLI?
 
-The ADK uses a long-lived `jan cli agent rpc` process. A direct
-`jan cli agent run --output-format stream-json` integration is different: one run ends with a
+The ADK uses a long-lived `july cli agent rpc` process. A direct
+`july cli agent run --output-format stream-json` integration is different: one run ends with a
 `result` record and a process exit. Do not mix its messages or status names with RPC.
 
 Use [Protocol records](Agent-Protocol) and the [CLI reference](Agent-Cli#run)

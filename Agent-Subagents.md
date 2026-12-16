@@ -147,7 +147,7 @@ labelled with which subagent asked.
 
 ## Where a subagent works
 
-This applies to the `jan` CLI and TUI; in the desktop app a subagent works in its parent's
+This applies to the `july` CLI and TUI; in the desktop app a subagent works in its parent's
 workspace as before.
 
 Each subagent's working directory is decided when it is dispatched. There is no tool for it: the

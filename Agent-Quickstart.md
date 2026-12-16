@@ -15,7 +15,7 @@ for one model provider.
 ```bash
 git clone https://github.com/julyhq/july
 cd july
-scripts/install-jan-agent.sh --source
+scripts/install-july-agent.sh
 ```
 
 It installs to `~/.local/bin` by default. Choose another directory with `--dir DIR` or `JAN_INSTALL_DIR`, and make sure the directory is on your `PATH`.
@@ -25,21 +25,17 @@ It installs to `~/.local/bin` by default. Choose another directory with `--dir D
 ```powershell
 git clone https://github.com/julyhq/july
 cd july
-.\scripts\install-jan-agent.ps1 -Source -AddToPath
+.\scripts\install-july-agent.ps1 -AddToPath
 ```
 
 It installs to `%USERPROFILE%\.local\bin`. `-AddToPath` adds that directory to your user `PATH`; open a new terminal afterwards.
 
-> **Warning**
->
-> Always use `--source` (`-Source` on Windows). Without it, the script downloads a build from Jan's servers, which July does not operate.
-
-Source builds don't self-update: `jan update` does nothing for them. To update, pull the repository and run the script again.
+Source builds don't self-update: `july update` does nothing for them. To update, pull the repository and run the script again.
 
 Check it worked:
 
 ```bash
-jan --version
+july --version
 ```
 
 
@@ -48,19 +44,21 @@ jan --version
 July agent has no local inference engine - it calls a remote provider. Point it at one:
 
 ```bash
-jan config set --provider anthropic --api-key sk-ant-...
+july config set --provider anthropic --api-key sk-ant-...
 ```
 
-Or sign in to Tokamak, which needs no key of your own:
+Or let July ask which provider to sign in to:
 
 ```bash
-jan login
+july login
 ```
+
+The choices are OpenAI (listed as Codex), Anthropic (listed as Claude), OpenCode, DeepSeek and Tokamak; none is preselected. See [Signing in](Agent-Providers#signing-in).
 
 Confirm what's configured (keys are redacted):
 
 ```bash
-jan config list
+july config list
 ```
 
 > **Note**
@@ -74,7 +72,7 @@ jan config list
 Change into the project you want to work on, then:
 
 ```bash
-jan
+july
 ```
 
 You get an interactive console: type a message, press <kbd>Enter</kbd>. The agent works in the
@@ -127,7 +125,7 @@ quit.
 Sessions are saved per project. To continue the most recent one:
 
 ```bash
-jan -c
+july -c
 ```
 
 Or choose from a list inside the console with `/resume`.
@@ -139,7 +137,7 @@ Three things worth doing on your first day:
 **Explore before changing.** Start read-only so the agent can investigate without touching anything:
 
 ```bash
-jan --plan
+july --plan
 ```
 
 It will study the project and propose a plan. Type `/plan exit` when you're ready to let it act.
@@ -155,7 +153,7 @@ The agent keeps working and re-checking until that holds.
 **Seed a task from the shell.** Handy in a script or an alias:
 
 ```bash
-jan --task "fix the failing test in tests/auth"
+july --task "fix the failing test in tests/auth"
 ```
 
 ## Where to go next
@@ -167,15 +165,15 @@ jan --task "fix the failing test in tests/auth"
 
 ## Troubleshooting
 
-**`jan: command not found`** - the install directory isn't on your `PATH`. The installer prints a
+**`july: command not found`** - the install directory isn't on your `PATH`. The installer prints a
 note when it detects this. Add `~/.local/bin` to your shell profile. On Windows, re-run the installer
 with `-AddToPath` (see [Install](#install)) and open a new terminal. If the installer warns that
-another `jan` comes first on your `PATH`, remove the entry it names.
+another `july` comes first on your `PATH`, remove the entry it names.
 
-**"no providers configured"** - run `jan config set --provider <id> --api-key <key>`, or `jan login`
-for Tokamak. `jan config path` prints the file it reads.
+**"no providers configured"** - run `july config set --provider <id> --api-key <key>`, or `july login`
+to pick a provider and sign in. `july config path` prints the file it reads.
 
 **The agent won't edit anything** - you're in plan mode. Type `/plan exit`.
 
 **Model errors or an unexpected model** - `/model` inside the console lists what's available and
-switches on the spot. `jan config list` shows which providers are wired up.
+switches on the spot. `july config list` shows which providers are wired up.

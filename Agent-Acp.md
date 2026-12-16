@@ -1,13 +1,13 @@
 # Editors (ACP)
 
-`jan acp` serves July agent over the [Agent Client Protocol](https://agentclientprotocol.com)
+`july acp` serves July agent over the [Agent Client Protocol](https://agentclientprotocol.com)
 (ACP), a JSON-RPC protocol that editors use to run coding agents. Once an editor is pointed at
-`jan acp`, you can pick July in its agent panel, send prompts, and watch the answer, reasoning,
+`july acp`, you can pick July in its agent panel, send prompts, and watch the answer, reasoning,
 tool calls and plan stream in. The agent still uses July's own providers, tools and permissions.
 
 > **Warning**
 >
-> `jan acp` is **experimental**. It's off by default, hidden from `jan --help`, and may change
+> `july acp` is **experimental**. It's off by default, hidden from `july --help`, and may change
 > between releases.
 
 
@@ -26,11 +26,11 @@ export JAN_EXPERIMENTAL_ACP=1          # per process
 acp = true
 ```
 
-If you run `jan acp` without turning it on, it prints how to enable it and exits with status 2.
+If you run `july acp` without turning it on, it prints how to enable it and exits with status 2.
 It writes nothing to stdout.
 
-July needs a working provider before any editor can use it. Run `jan login`, or
-`jan config set --provider <name> --api-key <key> --base-url <url> --model <id>`. The model is
+July needs a working provider before any editor can use it. Run `july login`, or
+`july config set --provider <name> --api-key <key> --base-url <url> --model <id>`. The model is
 resolved the same way as in the TUI: `agent.toml`, then `default_model` in `~/.jan/config.toml`.
 
 ## Zed
@@ -42,7 +42,7 @@ Add July under `agent_servers` in Zed's `settings.json`:
   "agent_servers": {
     "July": {
       "type": "custom",
-      "command": "jan",
+      "command": "july",
       "args": ["acp"],
       "env": { "JAN_EXPERIMENTAL_ACP": "1" }
     }
@@ -62,7 +62,7 @@ Add July there. Use the absolute path to the binary:
 {
   "agent_servers": {
     "July": {
-      "command": "/absolute/path/to/jan",
+      "command": "/absolute/path/to/july",
       "args": ["acp"],
       "env": { "JAN_EXPERIMENTAL_ACP": "1" }
     }
@@ -77,14 +77,14 @@ July speaks stable ACP protocol version **1**. It doesn't enable any draft or un
 | ACP | July |
 | --- | --- |
 | `initialize` | Advertises `loadSession`, image and embedded-context prompts. Nothing else is advertised. |
-| `authenticate` | Checks that a provider is configured. Clients that can run a terminal get a sign-in method that runs `jan acp --login`. |
+| `authenticate` | Checks that a provider is configured. Clients that can run a terminal get a sign-in method that runs `july acp --login`. |
 | `session/new` | Opens a session in `cwd`, which must be absolute. The session id is a July thread id. MCP servers the editor passes over stdio are connected as well as the project's own. |
-| `session/load` | Replays a saved thread, including ones started in the TUI or with `jan cli agent run`, then replies. Refused while that session has a prompt running. |
+| `session/load` | Replays a saved thread, including ones started in the TUI or with `july cli agent run`, then replies. Refused while that session has a prompt running. |
 | `session/prompt` | Runs one turn. The reply's `stopReason` is `end_turn`, `max_tokens`, `max_turn_requests` (the session's cost ceiling was reached), `refusal` or `cancelled`. If the run fails, the error is shown in the reply text and the turn ends with `end_turn`. |
 | `session/cancel` | Stops the turn. A tool call waiting for your permission never runs. The work done before the cancel is kept, so the next prompt continues from it. |
 | `session/request_permission` | Sent for every gated tool call. You get **Allow**, **Always allow** where July offers it, and **Reject**. |
 
-The session id is the thread id, so `jan --resume <id>` in the terminal opens a conversation that
+The session id is the thread id, so `july --resume <id>` in the terminal opens a conversation that
 you started in the editor.
 
 How July's events appear in the editor:

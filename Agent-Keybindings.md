@@ -119,4 +119,4 @@ See [Tool permissions](Agent-Permissions).
 | Key | Action |
 | --- | --- |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>D</kbd> | Quit (press twice) |
-| <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Suspend to the shell; resume with `fg`. Unix only. Refused (with a note) when no job-control shell sits above `jan`, such as `ssh -t host jan` or `docker exec -it`, because nothing could resume it |
+| <kbd>Ctrl</kbd>+<kbd>Z</kbd> | Suspend to the shell; resume with `fg`. Unix only. Refused (with a note) when no job-control shell sits above `july`, such as `ssh -t host july` or `docker exec -it`, because nothing could resume it |

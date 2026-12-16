@@ -7,7 +7,7 @@ Use this reference when building your own client, debugging the channel, or gene
 
 | | RPC | stream-json |
 | --- | --- | --- |
-| Start command | `jan cli agent rpc` | `jan cli agent run --output-format stream-json --input-format stream-json` |
+| Start command | `july cli agent rpc` | `july cli agent run --output-format stream-json --input-format stream-json` |
 | Process lifetime | One process, multiple sessions, one active turn at a time | One process per run |
 | First exchange | `initialize` request, then `initialized` notification | The runtime emits `init` when setup succeeds |
 | During work | JSON-RPC requests and notifications such as `item/token` | Records with a `type`, such as `token` |
@@ -23,8 +23,8 @@ notification as a bare stream-json event. For normal application code, use the
 Generate the schema from the **same binary your client will run**:
 
 ```bash
-jan cli agent rpc-schema --out rpc-schema.json
-jan cli agent schema --out stream-schema.json
+july cli agent rpc-schema --out rpc-schema.json
+july cli agent schema --out stream-schema.json
 ```
 
 | Artifact | What to read |
@@ -45,7 +45,7 @@ use that run's `init` record. These are not interchangeable capability inventori
 >
 > The current ADKs use RPC. If your binary has no `rpc` command, rebuild the runtime from a current checkout.
 > ACP is a separate protocol for editors, not another name for either of these. See
-> [Editors (ACP)](Agent-Acp) for the experimental `jan acp` server.
+> [Editors (ACP)](Agent-Acp) for the experimental `july acp` server.
 
 
 See the [RPC command reference](Agent-Cli#rpc) for startup and session methods, and

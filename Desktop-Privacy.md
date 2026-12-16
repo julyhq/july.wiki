@@ -31,8 +31,12 @@ The local API server (`localhost:1337`) listens on your own computer only unless
 
 ## Optional telemetry you set up yourself
 
-The `jan` agent can export OpenTelemetry metrics, events and (if you opt in) traces to a collector you name. It does nothing until you configure it: see [Agent telemetry](Agent-Telemetry).
+The `july` agent can export OpenTelemetry metrics, events and (if you opt in) traces to a collector you name. It does nothing until you configure it: see [Agent telemetry](Agent-Telemetry).
 
-## The `jan` agent and hosted providers
+## The `july` agent and hosted providers
 
-The `jan` command-line agent calls the model provider you configure. It also knows a hosted provider called Tokamak (`api.tokamak.sh`), which it uses only if you sign in with `jan login` or choose it. A `jan` binary you build from source has no update channel, so it makes no update requests. See [Providers](Agent-Providers).
+The `july` command-line agent calls only the model provider you configure or sign in to. `july login` asks which one; none is preselected.
+
+One of the choices is Tokamak (`api.tokamak.sh`, `tokamak.sh`), a cloud model service run by Menlo Research. It is used only if you choose it in `july login` or `/login`, run `july auth status`, `july usage` or `/usage` while signed in to it, or chat with one of its models. Signing in requests a sign-in code and receives an API key, saved in `~/.jan/config.toml`. That key goes with later requests, and chatting sends your messages and tool results. The desktop app has no Tokamak sign-in.
+
+A `july` binary you build from source has no update channel, so it makes no update requests. See [Providers](Agent-Providers).

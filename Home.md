@@ -22,9 +22,9 @@ These pages are adapted from Jan's documentation and checked against July's sour
 - [Cloud providers](Desktop-Remote-Models-Openai), [MCP](Desktop-Mcp), [Integrations](Desktop-Integrations-Claude-Code)
 - [Data folder](Desktop-Data-Folder), [Troubleshooting](Desktop-Troubleshooting)
 
-## The `jan` CLI and agent
+## The `july` CLI and agent
 
-[Overview](Agent), [Quickstart](Agent-Quickstart), [CLI reference](Agent-Cli), [ADK](Agent-Adk). The command is still called `jan`.
+[Overview](Agent), [Quickstart](Agent-Quickstart), [CLI reference](Agent-Cli), [ADK](Agent-Adk). The command is `july`; it keeps its settings in `~/.jan`.
 
 ## Reference
 

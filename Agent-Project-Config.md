@@ -28,7 +28,7 @@ worktree maps to its main checkout, so both share one store.
 It's created on first use. To scaffold it up front without starting a session:
 
 ```bash
-jan cli agent status --project .
+july cli agent status --project .
 ```
 
 > **Tip**
@@ -255,7 +255,7 @@ no effect today. Use `prefix_allow` to narrow the current prefix. The tool schem
 field rather than a prompt block and always remain above the cache line, even with an empty list.
 
 ```bash
-jan cli agent status   # the resolved placement of every contributor, and why
+july cli agent status   # the resolved placement of every contributor, and why
 ```
 
 Contributor ids: `assistant_instructions`, `guidelines`, `working_directory`, `runtime_environment`,
@@ -285,14 +285,14 @@ See [Subagents](Agent-Subagents#choosing-a-subagents-model).
 ## Updating
 
 ```bash
-jan update           # latest build on this channel
-jan update --check   # report without installing
-jan update --force   # reinstall even if current
+july update           # latest build on this channel
+july update --check   # report without installing
+july update --force   # reinstall even if current
 ```
 
 Or `/update` in the console, which takes effect on restart.
 
 > **Note**
 >
-> Builds compiled from source have no update channel embedded, so `jan update` reports that rather
-> than doing anything. Re-run the installer with `--source` to rebuild.
+> Builds compiled from source have no update channel embedded, so `july update` reports that rather
+> than doing anything. Re-run the installer to rebuild.

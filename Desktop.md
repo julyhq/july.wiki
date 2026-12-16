@@ -11,7 +11,7 @@ July is a local-first desktop app for running large language models on your own 
 - [Quickstart](Desktop-Quickstart): first run and your first chat
 - Install: [macOS](Desktop-Install-Mac), [Windows](Desktop-Install-Windows), [Linux](Desktop-Install-Linux)
 - [Cowork (Preview)](Desktop-Cowork): hand July a task and it works through it on its own
-- [Agents and the `jan` CLI](Agent): run the same agent from a terminal
+- [Agents and the `july` CLI](Agent): run the same agent from a terminal
 - [Integrations](Desktop-Integrations-Claude-Code): Claude Code, OpenClaw and MCP servers
 
 ## What it does
