@@ -1,12 +1,18 @@
 # Install on macOS
 
-July has no releases yet, so there is no installer to download. Until the first release you can build it from source, or use an unsigned test build.
+Download the `.dmg` (`July_<version>_aarch64.dmg`) from the [releases page](https://github.com/julyhq/july/releases), or build July from source.
 
 ## Requirements
 
 - macOS 13.6 or later.
-- Apple Silicon (M1 or later) is the supported setup: models run with Metal acceleration.
+- Apple Silicon (M1 or later). July's macOS builds are Apple Silicon only and models run with Metal acceleration. There is no build for Intel Macs, and they are not offered updates.
 - Memory limits what you can run, and depends on quantization and context length. As a rough guide, 8 GB of RAM for 3B models, 16 GB for 7B models and 32 GB for 13B models.
+
+## Download
+
+1. Download the `.dmg` from the [latest pre-release](https://github.com/julyhq/july/releases). Check what you downloaded against the `SHA256SUMS` file on the release, for example `shasum -a 256 -c SHA256SUMS --ignore-missing` on macOS or Linux.
+2. Open it and drag July to Applications.
+3. The macOS builds are **not signed yet**, so macOS refuses to open July at first. Try to open it once, then allow it in **System Settings > Privacy & Security**.
 
 ## Build from source
 

@@ -4,7 +4,7 @@ This guide takes you from a fresh install to your first chat.
 
 > **Note**
 >
-> July has no releases yet. Until the first release, [build it from source](Desktop-Install-Mac#build-from-source) (the steps are the same on every platform) or use an unsigned test build from CI.
+> July is in pre-release. Download a [pre-release](https://github.com/julyhq/july/releases) for your system (see [Install on macOS](Desktop-Install-Mac), [Windows](Desktop-Install-Windows) or [Linux](Desktop-Install-Linux)), or [build it from source](Desktop-Install-Mac#build-from-source).
 
 ## First run
 

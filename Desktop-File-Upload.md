@@ -22,7 +22,7 @@ Attach images, audio, or documents directly to a single message in any chat.
 3. Select your file — a progress bar will appear while it uploads
 4. Type your question and send
 
-You can also drag and drop files onto the chat input or paste images from your clipboard.
+You can also drag and drop files onto the chat input or paste images from your clipboard. A document you drop, such as a PDF, is attached as a document, with any model. July keeps a copy of dropped documents in `dropped-files` in its [data folder](Desktop-Data-Folder) until it next starts.
 
 ### Vision Model Required for Images
 

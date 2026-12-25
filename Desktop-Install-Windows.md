@@ -1,11 +1,16 @@
 # Install on Windows
 
-July has no releases yet, so there is no installer to download. Until the first release you can build it from source, or use an unsigned test build.
+Download the installer (`July_<version>_x64-setup.exe`) from the [releases page](https://github.com/julyhq/july/releases), or build July from source.
 
 ## Requirements
 
 - Windows 10 or later.
 - GPU acceleration for NVIDIA, AMD and Intel Arc GPUs. Without one, models run on the CPU.
+
+## Download
+
+1. Download the installer from the [latest pre-release](https://github.com/julyhq/july/releases). Check it against the `SHA256SUMS` file on the release, for example with `Get-FileHash <file> -Algorithm SHA256` in PowerShell.
+2. Run it. The Windows builds are **not signed yet**, so SmartScreen warns before installing.
 
 ## Build from source
 

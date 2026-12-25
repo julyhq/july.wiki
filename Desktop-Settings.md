@@ -20,8 +20,9 @@ Some Hugging Face models need a token, for example Meta's Llama models. Create o
 
 - **App Data:** where July keeps your data. See [Data folder](Desktop-Data-Folder).
 - **App Logs:** **Open Logs** opens the logs, **Reveal Logs** shows the folder.
-- **Check for Updates** and **Automatic Update Check:** July checks this repository's GitHub releases only when you click the button, or if you turn the automatic check on (off by default). See [Privacy](Desktop-Privacy).
+- **Check for Updates** and **Automatic Update Check:** July checks this repository's GitHub releases only when you click the button, or if you turn the automatic check on (off by default). If July can't reach the update server, it says the check failed instead of saying you're up to date. See [Privacy](Desktop-Privacy).
 - **HuggingFace Token:** see above.
+- **Enter Adds a New Line:** pressing Enter in the chat box adds a new line instead of sending; use the send button to send. Off by default. Useful with an input method (IME), where Enter confirms a conversion.
 - **Close button minimizes to the system tray:** keeps July running in the system tray when you close the window, instead of quitting. Click the tray icon to open it again or to quit. Some Linux desktops, including stock GNOME, don't show tray icons unless an AppIndicator extension is installed.
 - **Import from Jan:** brings your data over from Jan. See [Import from Jan](Desktop-Import-From-Jan).
 - **Reset to Factory Settings:** see below.

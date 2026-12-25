@@ -2,7 +2,7 @@
 
 July is a local-first desktop app for running large language models on your own computer, with optional connections to cloud providers. It is a community fork of [Jan](https://github.com/janhq/jan); see [License and attribution](License-and-Attribution).
 
-> **Status: early.** July has **no releases yet**. Build it from source (see [Install](Desktop-Install-Mac)) or use an unsigned test build from CI. Where a page describes something that is not in July yet, it says so.
+> **Status: early.** July has [pre-releases](https://github.com/julyhq/july/releases) for macOS (Apple Silicon), Windows and Linux. The macOS and Windows builds are not signed yet. See [Install](Desktop-Install-Mac), or build it from source. Where a page describes something that is not in July yet, it says so.
 
 These pages are adapted from Jan's documentation and checked against July's source code. If something here doesn't match what you see, please [open an issue](https://github.com/julyhq/july/issues).
 

@@ -10,7 +10,7 @@ To manage your assistants, open **Settings** and select **Assistants**.
 ## Managing Assistants
 
 - **Add a New Assistant**: Click the `+` button in the Assistants panel to create a new assistant with your instructions.
-- **Edit an Assistant**: Click the pencil (✏️) icon on any assistant card to update its name, description, or instructions.
+- **Edit an Assistant**: Click the pencil (✏️) icon on any assistant card to update its name, description, or instructions. The expand button next to **Instructions** makes the dialog and the instructions box larger.
 - **Delete an Assistant**: Click the trash (🗑️) icon to remove an assistant you no longer need.
 
 ## Customizing Assistant Instructions

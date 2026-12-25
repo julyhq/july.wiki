@@ -34,7 +34,7 @@ Jan's MCP servers that July doesn't have are added **switched off**. Turn on the
 
 ### API keys
 
-Copies your stored provider keys and Hugging Face token. A provider that already has a key in July keeps it. Sign-ins to Jan accounts are not imported. Your operating system may ask you to allow July to read each key. Jan's keys stay where they are.
+Copies your stored provider keys and Hugging Face token. A provider that already has a key in July keeps it. Sign-ins to Jan accounts are not imported. Your operating system may ask you to allow July to read each key. Jan's keys stay where they are. July keeps its own keys under its own name in the system keychain (`july-providers`), separate from Jan's.
 
 ### Local models
 

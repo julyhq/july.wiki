@@ -19,6 +19,8 @@ Turn it on or off under **Settings > Web Search** with **Enable Web Search**.
 | **`web_search`** | Searches the web and returns a ranked list of results (title, URL, snippet, and optional publish date). |
 | **`web_fetch`** | Fetches a web page by URL and returns its readable text content, along with the source URL and title. |
 
+Pages that July fetches directly see `july-websearch` and its version as the user agent, which is what lets sites such as Wikipedia answer instead of refusing.
+
 A typical flow is `web_search` to find sources, then `web_fetch` to read a specific result in full.
 `web_search` takes a `query` and an optional `count` (default 5, max 20); `web_fetch` takes an
 http(s) `url`. Fetched content is length-bounded so it doesn't flood the model's context: a page is

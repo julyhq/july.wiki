@@ -1,11 +1,26 @@
 # Install on Linux
 
-July has no releases yet, so there is no package to install. Until the first release you can build it from source, or use an unsigned test build.
+Download the `.deb` or the AppImage from the [releases page](https://github.com/julyhq/july/releases), or build July from source.
 
 ## Requirements
 
-- Most distributions work. The test builds are produced on Ubuntu as a `.deb` and an AppImage.
+- Most distributions work. The release builds are made on Ubuntu as a `.deb` and an AppImage.
 - GPU acceleration is available through Vulkan (the default engine build), and through CUDA or ROCm if you build the engine with them (see below).
+
+## Download
+
+Get the `.deb` or the `.AppImage` from the [latest pre-release](https://github.com/julyhq/july/releases). Check what you downloaded against the `SHA256SUMS` file on the release, for example `shasum -a 256 -c SHA256SUMS --ignore-missing`.
+
+```bash
+sudo apt-get install ./path/to/the-downloaded-package.deb
+```
+
+or, for the AppImage:
+
+```bash
+chmod +x ./path/to/the-downloaded.AppImage
+./path/to/the-downloaded.AppImage
+```
 
 ## Build from source
 
@@ -55,18 +70,7 @@ Vulkan stays in the CUDA and ROCm variants as a fallback, for when the vendor ru
 
 ## Unsigned test builds
 
-Pull requests that carry the `ci:build` label build unsigned apps for macOS, Windows and Linux in GitHub Actions and upload them as workflow artifacts. They are for testing only: they aren't signed, and the in-app updater is off. The Linux artifacts are a `.deb` and an AppImage.
-
-```bash
-sudo apt-get install ./path/to/the-downloaded-package.deb
-```
-
-or, for the AppImage:
-
-```bash
-chmod +x ./path/to/the-downloaded.AppImage
-./path/to/the-downloaded.AppImage
-```
+Pull requests that carry the `ci:build` label build unsigned apps for macOS, Windows and Linux in GitHub Actions and upload them as workflow artifacts. They are for testing only: they aren't signed, and the in-app updater is off.
 
 ## Flatpak
 

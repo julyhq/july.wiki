@@ -46,7 +46,7 @@ Sampling settings decide how the model picks each next word.
 | **Stream** | Shows the response as it is generated. |
 | **Max Output Tokens** | The most tokens the model may generate in one reply. |
 | **Max Context Tokens** | Total token budget (input and output). Older messages are trimmed or compacted to stay within it. 0 disables trimming. |
-| **Auto Compact** | When the context limit is reached, summarizes older messages instead of dropping them. |
+| **Auto Compact** | When the context limit is reached, summarizes the older messages, including tool results, instead of dropping them. It reserves room for the summary first and puts it before the messages it keeps. If it can't summarize, it trims plainly and warns you. When one turn's own tool results outgrow the context, July keeps your newest question. |
 | **Thinking Budget** | The most tokens the model may spend on reasoning before it is forced to answer. -1 is unlimited. |
 
 ### More samplers

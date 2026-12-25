@@ -40,6 +40,7 @@ provider_secrets.enc
   /sessions/<session_id>/
   /threads/<thread_id>/
 /cowork-exports/
+/dropped-files/
 /assistants/
   /jan/
     assistant.json

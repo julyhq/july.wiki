@@ -2,7 +2,7 @@
 
 > **Note**
 >
-> July has **no releases yet**. It is a fork of Jan, started from Jan's last commit, and is still being set up. Until the first release, [build it from source](Desktop-Install-Mac) or use an unsigned CI test build.
+> July is an early project. It is a fork of Jan, started from Jan's last commit, and so far has [pre-releases](https://github.com/julyhq/july/releases) for macOS (Apple Silicon), Windows and Linux. The macOS and Windows builds are not signed yet. You can also [build it from source](Desktop-Install-Mac#build-from-source).
 
 July is a local-first desktop app for running large language models on your own computer, with optional connections to cloud providers. Your conversations, assistants, settings and downloaded models stay on your computer. [Privacy](Desktop-Privacy) lists every network connection July can make and what triggers it.
 

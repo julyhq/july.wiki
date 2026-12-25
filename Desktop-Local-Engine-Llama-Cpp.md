@@ -64,7 +64,7 @@ Everything runs on the CPU when no supported GPU is available.
 
 > **Warning**
 >
-> The engine is built for Apple Silicon on macOS. On an Intel Mac, July still works with remote and custom providers, but local models do not run.
+> July's macOS builds are for Apple Silicon only. There is no build for Intel Macs.
 
 ### Choosing which GPU llama.cpp uses
 
